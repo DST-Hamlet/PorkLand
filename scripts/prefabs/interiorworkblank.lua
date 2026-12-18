@@ -521,6 +521,10 @@ local function OnLoad(inst, data)
     if data.uuid then
         inst.uuid = data.uuid
     end
+    local tile_ids = TheWorld.tile_id_conversion_map
+    if tile_ids and data.footstep_tile then
+        data.footstep_tile = tile_ids[data.footstep_tile] or data.footstep_tile
+    end
     inst:SetUp(data)
     if data.interior_tags then
         inst:AddInteriorTags(unpack(table.getkeys(data.interior_tags)))

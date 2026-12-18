@@ -87,7 +87,11 @@ end
 function InteriorSpawner:OnLoad(data)
     if data then
         if data.interiors then
+            local tile_ids = TheWorld.tile_id_conversion_map
             for _, def in pairs(data.interiors) do
+                if tile_ids and def.footstep_tile then
+                    def.footstep_tile = tile_ids[def.footstep_tile] or def.footstep_tile
+                end
                 self:AddInterior(def)
             end
         end
